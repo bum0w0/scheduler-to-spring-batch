@@ -1,4 +1,4 @@
-# scheduler-to-spring-batch
+# 북치기 배치기 (scheduler-to-spring-batch)
 
 프로그래머스 데브코스에서 구현한 결제 대기 주문 만료 기능을 Spring Batch로 전환하는 개인 프로젝트입니다.<br>
 기존 스케줄러의 분당 처리 한계를 측정하고 전환 전후의 처리량, 판매 재개 지연 시간, 장애 복구 방식을 비교합니다.
@@ -137,4 +137,6 @@ C 방식에서 한 번에 조회하는 건수를 고정하고 Chunk 크기만 �
 
 ## 개발 환경
 
-Java 21 / Spring Boot 4.1.0 / Spring Data JPA / Spring Batch / PostgreSQL / Docker Compose
+Java 21 / Spring Boot 4.1.0 / Spring Data JPA / Spring Batch / PostgreSQL / Docker
+
+[기존 PostgreSQL 컨테이너로 로컬 실행하기](docs/local-setup.md)

@@ -1,0 +1,10 @@
+server:
+  address: 127.0.0.1
+
+spring:
+  config:
+    import: "optional:file:./.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:${ORDER_DB_PORT:5432}/batchigi
+    username: ${ORDER_DB_USERNAME:postgres}
+    password: ${ORDER_DB_PASSWORD}
