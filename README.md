@@ -16,6 +16,8 @@
 
 ## 기존 주문 만료 처리 구조
 
+<img width="2640" height="984" alt="scheduler-flow (1)" src="https://github.com/user-attachments/assets/a73de30c-916c-4c4e-b6ea-2e331c1ea292" />
+
 | 단계 | 기존 구현 |
 | --- | --- |
 | 조회 | 결제 기한이 지난 `PENDING_PAYMENT` 주문 전체 조회 |
@@ -53,6 +55,8 @@
 기존에는 오류가 발생한 주문의 ID를 로그에 남기고 다음 주문을 처리했습니다. 한 건이 실패해도 나머지 주문은 처리할 수 있었지만, 작업 자체가 중단됐을 때 어디서부터 다시 시작할지는 따로 관리하지 않았습니다.
 
 전환 후에도 스케줄러가 실행 시점을 관리하도록 하고, 만료 대상 조회와 처리, 실행 이력 관리는 Spring Batch에 맡겼습니다.
+
+<img width="2640" height="984" alt="spring-batch-flow" src="https://github.com/user-attachments/assets/e9028882-8500-40b3-ae4b-57b141f47db9" />
 
 ### 주문마다 열던 트랜잭션을 그대로 유지할까?
 
