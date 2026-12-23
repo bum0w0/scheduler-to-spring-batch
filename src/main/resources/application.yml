@@ -10,3 +10,12 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  sql:
+    init:
+      mode: always
