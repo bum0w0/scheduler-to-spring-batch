@@ -33,3 +33,14 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+tasks.register('benchmark', JavaExec) {
+    group = 'verification'
+    description = '기존 스케줄러의 주문 만료 처리량과 상품 판매 재개 지연 측정'
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'benchmark.ExpirationBenchmark'
+    javaLauncher = javaToolchains.launcherFor {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
